@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Atmos - A modern weather dashboard showing current weather and forecasts.">
+
+    <title>Atmos | Weather Dashboard</title>
+
+    <!-- Main stylesheet generated from SCSS -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+    <!-- Application Header -->
+    <header class="header">
+        <div class="header__logo">
+            <h1>Atmos</h1>
+            <span>Weather Experience</span>
+        </div>
+
+        <div class="header__actions">
+            <!-- Additional header actions will be added later -->
+        </div>
+    </header>
+
+    <!-- Main Application Layout -->
+    <div class="dashboard">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="sidebar__navigation">
+                <ul>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#forecast">Forecast</a></li>
+                    <li><a href="#highlights">Weather Details</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <main class="main-content" id="overview">
+
+            <!-- City Search -->
+            <section class="search-section">
+                <form class="search-form" id="search-form">
+                    <label for="city-search">Search city</label>
+
+                    <input
+                        type="text"
+                        id="city-search"
+                        placeholder="Enter city name..."
+                    >
+
+                    <button type="submit">Search</button>
+                </form>
+            </section>
+
+            <!-- Current Weather -->
+            <section class="current-weather" id="current-weather">
+                <div class="current-weather__location">
+                    <h2 id="city-name">Search for a city</h2>
+                    <p id="weather-date">--</p>
+                </div>
+
+                <div class="current-weather__temperature">
+                    <span id="temperature">--°</span>
+                    <p id="weather-condition">Weather condition</p>
+                </div>
+            </section>
+
+            <!-- Hourly Forecast -->
+            <section class="hourly-forecast" id="forecast">
+                <h2>Today's Forecast</h2>
+
+                <div class="hourly-forecast__list" id="hourly-list">
+                    <!-- Hourly forecast cards will be generated using JavaScript -->
+                </div>
+            </section>
+
+            <!-- Weekly Forecast -->
+            <section class="weekly-forecast">
+                <h2>7-Day Forecast</h2>
+
+                <div class="weekly-forecast__list" id="weekly-list">
+                    <!-- Weekly forecast cards will be generated using JavaScript -->
+                </div>
+            </section>
+
+            <!-- Weather Highlights -->
+            <section class="weather-highlights" id="highlights">
+                <h2>Today's Highlights</h2>
+
+                <div class="weather-highlights__grid" id="highlights-grid">
+                    <!-- Humidity, wind, visibility and pressure -->
+                    <!-- Nadeem's assigned section -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/app.js" defer></script>
+
+</body>
+</html>

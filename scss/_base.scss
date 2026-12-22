@@ -1,0 +1,61 @@
+@use "variables" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: $color-text;
+  font-family:
+    Inter, "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 82% 10%, rgba(57, 130, 208, 0.17), transparent 28rem),
+    radial-gradient(circle at 12% 92%, rgba(35, 171, 174, 0.08), transparent 26rem),
+    linear-gradient(135deg, $color-bg 0%, $color-bg-alt 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

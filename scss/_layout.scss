@@ -1,0 +1,153 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: $header-height;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 $spacing-xl;
+  background: rgba(7, 17, 31, 0.88);
+  border-bottom: 1px solid $color-border;
+  backdrop-filter: blur(18px);
+}
+
+.header__logo {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-sm;
+
+  h1 {
+    margin: 0;
+    color: $color-text;
+    font-size: 1.55rem;
+    letter-spacing: -0.04em;
+  }
+
+  span {
+    color: $color-text-muted;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}
+
+.header__actions {
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.mobile-overlay {
+  display: none;
+}
+
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  color: $color-text;
+  background: rgba(88, 166, 255, 0.08);
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+
+  span {
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition:
+      transform $transition-fast,
+      opacity $transition-fast;
+  }
+
+  &.is-active {
+    span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    span:nth-child(2) {
+      opacity: 0;
+    }
+
+    span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: $sidebar-width minmax(0, 1fr);
+  min-height: calc(100vh - $header-height);
+}
+
+.sidebar {
+  position: sticky;
+  top: $header-height;
+  align-self: start;
+  height: calc(100vh - $header-height);
+  padding: $spacing-lg $spacing-md;
+  background: rgba(9, 22, 39, 0.72);
+  border-right: 1px solid $color-border;
+}
+
+.sidebar__navigation {
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    margin-bottom: 6px;
+    padding: 0 $spacing-md;
+    color: $color-text-muted;
+    border: 1px solid transparent;
+    border-radius: $radius-sm;
+    font-size: 0.92rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition:
+      color $transition-fast,
+      background $transition-fast,
+      border-color $transition-fast,
+      transform $transition-fast;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-text;
+      background: rgba(88, 166, 255, 0.1);
+      border-color: rgba(88, 166, 255, 0.16);
+      outline: none;
+      transform: translateX(3px);
+    }
+
+    &:active {
+      color: $color-primary-bright;
+    }
+  }
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: $spacing-lg $spacing-xl $spacing-xl;
+}
+
+.search-section,
+.current-weather,
+.hourly-forecast,
+.weekly-forecast,
+.weather-highlights {
+  @include panel();
+}

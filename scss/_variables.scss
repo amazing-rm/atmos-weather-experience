@@ -1,0 +1,28 @@
+// Color palette
+$color-bg: #07111f;
+$color-bg-alt: #0a1729;
+$color-panel: rgba(15, 34, 58, 0.78);
+$color-panel-solid: #10243b;
+$color-panel-hover: #173452;
+$color-primary: #58a6ff;
+$color-primary-bright: #79bfff;
+$color-accent: #63d9cf;
+$color-text: #f4f8ff;
+$color-text-muted: #9fb0c7;
+$color-border: rgba(154, 192, 230, 0.12);
+$color-shadow: rgba(0, 7, 20, 0.38);
+
+// Radii, spacing and sizing
+$radius-sm: 12px;
+$radius-md: 18px;
+$radius-lg: 24px;
+$spacing-xs: 8px;
+$spacing-sm: 12px;
+$spacing-md: 20px;
+$spacing-lg: 28px;
+$spacing-xl: 40px;
+$sidebar-width: 220px;
+$header-height: 78px;
+
+// Motion
+$transition-fast: 180ms ease;

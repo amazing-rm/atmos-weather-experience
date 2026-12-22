@@ -1,0 +1,13 @@
+{
+  "name": "atmos-weather-experience",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A modular vanilla JavaScript weather dashboard.",
+  "scripts": {
+    "dev": "sass --watch scss/main.scss:css/main.css",
+    "build": "sass scss/main.scss css/main.css --style=compressed --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.97.1"
+  }
+}

@@ -1,0 +1,237 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.search-section {
+  margin-bottom: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: auto minmax(180px, 1fr) auto;
+  align-items: center;
+  gap: $spacing-sm;
+
+  label {
+    color: $color-text-muted;
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  input {
+    width: 100%;
+    height: 48px;
+    color: $color-text;
+    background: rgba(4, 13, 26, 0.55);
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    padding: 0 $spacing-md;
+    @include focus-ring($color-primary);
+
+    &::placeholder {
+      color: #71849d;
+    }
+  }
+
+  button {
+    height: 48px;
+    min-width: 110px;
+    color: #06111f;
+    background: linear-gradient(135deg, $color-primary-bright, $color-primary);
+    border: 0;
+    border-radius: $radius-sm;
+    font-weight: 800;
+    box-shadow: 0 10px 24px rgba(88, 166, 255, 0.2);
+    transition:
+      transform $transition-fast,
+      box-shadow $transition-fast,
+      filter $transition-fast;
+
+    &:hover {
+      box-shadow: 0 14px 30px rgba(88, 166, 255, 0.28);
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba(121, 191, 255, 0.26);
+      outline-offset: 3px;
+    }
+  }
+}
+
+.current-weather {
+  position: relative;
+  min-height: 220px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  margin-bottom: $spacing-md;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(121, 191, 255, 0.18), transparent 15rem),
+    linear-gradient(135deg, rgba(20, 55, 91, 0.95), rgba(12, 30, 52, 0.92));
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 34%;
+    bottom: -90px;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(121, 191, 255, 0.08);
+    border-radius: 50%;
+  }
+}
+
+.current-weather__location {
+  position: relative;
+  z-index: 1;
+
+  h2 {
+    margin-bottom: 8px;
+    font-size: clamp(1.75rem, 4vw, 3.15rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  p {
+    color: $color-text-muted;
+    font-size: 0.95rem;
+  }
+}
+
+.current-weather__temperature {
+  position: relative;
+  z-index: 1;
+  min-width: 180px;
+  text-align: right;
+
+  span {
+    display: block;
+    color: $color-text;
+    font-size: clamp(4.5rem, 9vw, 7.5rem);
+    font-weight: 750;
+    line-height: 0.9;
+    letter-spacing: -0.08em;
+  }
+
+  p {
+    margin-top: 16px;
+    margin-bottom: 0;
+    color: $color-primary-bright;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+}
+
+.hourly-forecast,
+.weekly-forecast,
+.weather-highlights {
+  margin-bottom: $spacing-md;
+
+  h2 {
+    margin-bottom: $spacing-md;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+  }
+}
+
+.hourly-forecast__list,
+.weekly-forecast__list,
+.weather-highlights__grid {
+  width: 100%;
+}
+
+.hourly-forecast__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+  gap: $spacing-sm;
+
+  > * {
+    min-width: 0;
+  }
+
+  &:empty::after {
+    content: "Hourly forecast will appear here";
+  }
+}
+
+.hourly-forecast__list:empty,
+.weekly-forecast__list:empty,
+.weather-highlights__grid:empty {
+  min-height: 88px;
+  display: grid;
+  place-items: center;
+  color: $color-text-muted;
+  background: rgba(5, 15, 28, 0.32);
+  border: 1px dashed $color-border;
+  border-radius: $radius-md;
+  font-size: 0.86rem;
+}
+
+.weekly-forecast__list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(92px, 1fr));
+  gap: $spacing-sm;
+
+  > * {
+    min-width: 0;
+  }
+
+  &:empty::after {
+    content: "7-day forecast will appear here";
+  }
+}
+
+.weather-highlights__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $spacing-sm;
+
+  > * {
+    min-width: 0;
+  }
+
+  &:empty::after {
+    content: "Weather highlights will appear here";
+  }
+}
+
+// Styles that work with forecast/highlight cards rendered later by JavaScript.
+.hourly-forecast__list > *,
+.weekly-forecast__list > *,
+.weather-highlights__grid > * {
+  min-height: 112px;
+  color: $color-text;
+  background: rgba(7, 20, 35, 0.46);
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-md $spacing-sm;
+  text-align: center;
+  transition:
+    background $transition-fast,
+    border-color $transition-fast,
+    transform $transition-fast;
+
+  &:hover {
+    background: rgba(23, 52, 82, 0.72);
+    border-color: rgba(88, 166, 255, 0.24);
+    transform: translateY(-3px);
+  }
+}
+
+.weekly-forecast__list > * {
+  min-height: 140px;
+}
+
+.weather-highlights__grid > * {
+  min-height: 130px;
+  text-align: left;
+}
