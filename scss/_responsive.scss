@@ -20,9 +20,34 @@
   .weather-highlights__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .search-form {
+    grid-template-columns: auto minmax(120px, 1fr) auto;
+  }
+
+  .search-form__location {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .search-form__clear {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .search-form__field {
+    grid-column: 2;
+  }
 }
 
 @media (max-width: 760px) {
+  #overview,
+  #current-weather,
+  #forecast,
+  #highlights {
+    scroll-margin-top: 68px;
+  }
+
   body.menu-open {
     overflow: hidden;
   }
@@ -34,6 +59,20 @@
 
   .header__logo span {
     display: none;
+  }
+
+  .header__actions {
+    gap: 6px;
+  }
+
+  .temperature-toggle {
+    min-height: 40px;
+  }
+
+  .temperature-toggle__option {
+    min-width: 38px;
+    height: 32px;
+    padding: 0 7px;
   }
 
   .menu-toggle {
@@ -122,8 +161,26 @@
     min-height: 190px;
   }
 
+  .weather-sun {
+    right: 5%;
+    width: 112px;
+    height: 112px;
+  }
+
+  .weather-moon {
+    right: 6%;
+    width: 72px;
+    height: 72px;
+  }
+
+  .weather-cloud {
+    width: 112px;
+    height: 42px;
+  }
+
   .hourly-forecast__list {
-    grid-template-columns: repeat(4, minmax(92px, 1fr));
+    display: flex;
+    overflow-x: auto;
   }
 
   .weekly-forecast__list {
@@ -132,6 +189,13 @@
 }
 
 @include mobile {
+  #overview,
+  #current-weather,
+  #forecast,
+  #highlights {
+    scroll-margin-top: 62px;
+  }
+
   .header {
     height: 62px;
   }
@@ -162,10 +226,11 @@
   }
 
   .search-form {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px;
 
     label {
+      grid-column: 1 / -1;
       margin-bottom: 2px;
     }
 
@@ -175,14 +240,69 @@
     }
   }
 
+  .search-form__clear,
+  .search-form__location {
+    width: 100%;
+  }
+
+  .search-form button[type="submit"] {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .search-form__location {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .search-form__clear {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  .search-form__field {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    width: 100%;
+  }
+
+  .search-suggestions {
+    left: 0;
+    right: 0;
+    max-height: min(360px, 55vh);
+  }
+
   .current-weather {
     min-height: 240px;
     grid-template-columns: 1fr;
     align-content: space-between;
   }
 
+  .weather-sun,
+  .weather-scene--sunrise .weather-sun,
+  .weather-scene--sunset .weather-sun {
+    right: 8%;
+    bottom: 32%;
+    width: 96px;
+    height: 96px;
+  }
+
+  .weather-moon {
+    right: 7%;
+    top: 18%;
+  }
+
   .current-weather__location h2 {
     font-size: 2rem;
+  }
+
+  .refresh-weather {
+    width: 100%;
+    margin: 10px 0 4px;
+  }
+
+  .weather-updated {
+    display: block;
   }
 
   .current-weather__temperature {
@@ -199,7 +319,8 @@
   }
 
   .hourly-forecast__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    overflow-x: auto;
   }
 
   .weekly-forecast__list {

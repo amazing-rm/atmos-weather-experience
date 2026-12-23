@@ -23,6 +23,82 @@ body {
     linear-gradient(135deg, $color-bg 0%, $color-bg-alt 100%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
+  transition:
+    color 700ms ease,
+    background 900ms ease;
+}
+
+body[data-weather="clear"][data-time="day"] {
+  background:
+    radial-gradient(circle at 82% 8%, rgba(173, 211, 255, 0.28), transparent 18rem),
+    radial-gradient(circle at 18% 88%, rgba(88, 166, 255, 0.16), transparent 24rem),
+    linear-gradient(135deg, #163d66 0%, #0a1b32 100%);
+}
+
+body[data-weather="clear"][data-time="night"] {
+  background:
+    radial-gradient(circle at 78% 12%, rgba(99, 153, 214, 0.14), transparent 14rem),
+    linear-gradient(135deg, #07101f 0%, #101e36 100%);
+}
+
+body[data-weather="cloudy"][data-time="day"] {
+  background:
+    radial-gradient(circle at 78% 12%, rgba(178, 196, 215, 0.16), transparent 20rem),
+    linear-gradient(135deg, #314860 0%, #101f31 100%);
+}
+
+body[data-weather="cloudy"][data-time="night"] {
+  background:
+    radial-gradient(circle at 75% 10%, rgba(134, 158, 187, 0.11), transparent 18rem),
+    linear-gradient(135deg, #1d2a3b 0%, #09111d 100%);
+}
+
+body[data-weather="rain"][data-time="day"] {
+  background:
+    radial-gradient(circle at 82% 10%, rgba(91, 154, 203, 0.18), transparent 20rem),
+    linear-gradient(135deg, #183957 0%, #08172b 100%);
+}
+
+body[data-weather="rain"][data-time="night"] {
+  background:
+    radial-gradient(circle at 76% 8%, rgba(69, 125, 176, 0.12), transparent 18rem),
+    linear-gradient(135deg, #10243a 0%, #050d19 100%);
+}
+
+body[data-weather="snow"][data-time="day"] {
+  background:
+    radial-gradient(circle at 78% 10%, rgba(220, 239, 255, 0.23), transparent 18rem),
+    linear-gradient(135deg, #4a6f88 0%, #16283a 100%);
+}
+
+body[data-weather="snow"][data-time="night"] {
+  background:
+    radial-gradient(circle at 78% 8%, rgba(178, 213, 236, 0.14), transparent 17rem),
+    linear-gradient(135deg, #29475a 0%, #091622 100%);
+}
+
+body[data-weather="storm"][data-time="day"] {
+  background:
+    radial-gradient(circle at 82% 10%, rgba(116, 105, 164, 0.14), transparent 18rem),
+    linear-gradient(135deg, #282e43 0%, #090d18 100%);
+}
+
+body[data-weather="storm"][data-time="night"] {
+  background:
+    radial-gradient(circle at 75% 8%, rgba(91, 82, 145, 0.12), transparent 16rem),
+    linear-gradient(135deg, #191c2d 0%, #050812 100%);
+}
+
+body[data-weather="fog"][data-time="day"] {
+  background:
+    radial-gradient(circle at 78% 12%, rgba(214, 224, 230, 0.15), transparent 20rem),
+    linear-gradient(135deg, #596977 0%, #182431 100%);
+}
+
+body[data-weather="fog"][data-time="night"] {
+  background:
+    radial-gradient(circle at 78% 10%, rgba(184, 198, 205, 0.10), transparent 18rem),
+    linear-gradient(135deg, #3e4a54 0%, #101820 100%);
 }
 
 button,
@@ -58,4 +134,15 @@ ul {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
