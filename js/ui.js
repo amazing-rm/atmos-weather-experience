@@ -825,22 +825,37 @@
     );
 
     const highlights = [
-      ["Humidity", Number.isFinite(humidity) ? `${Math.round(humidity)}%` : "--"],
-      ["Wind", Number.isFinite(windSpeed)
+      ["Humidity", "humidity", "\u25C9", Number.isFinite(humidity) ? `${Math.round(humidity)}%` : "--"],
+      ["Wind speed", "wind", "\u21D7", Number.isFinite(windSpeed)
         ? `${Math.round(windSpeed)} km/h ${windDirection(windDegrees)}`
         : "--"],
-      ["Visibility", formatVisibility(visibility)],
-      ["Pressure", Number.isFinite(pressure) ? `${Math.round(pressure)} hPa` : "-- hPa"]
+      ["Visibility", "visibility", "\u25CE", formatVisibility(visibility)],
+      ["Atmospheric pressure", "pressure", "\u25CF", Number.isFinite(pressure) ? `${Math.round(pressure)} hPa` : "-- hPa"]
     ];
 
-    highlights.forEach(([label, value]) => {
+    highlights.forEach(([label, type, iconText, value]) => {
       const card = document.createElement("article");
-      card.className = "highlight-card";
+      card.className = `highlight-card highlight-card--${type}`;
+
+      const header = document.createElement("div");
+      header.className = "highlight-card__header";
+
       const title = document.createElement("span");
+      title.className = "highlight-card__title";
       title.textContent = label;
+
+      const icon = document.createElement("span");
+      icon.className = "highlight-card__icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = iconText;
+
+      header.append(title, icon);
+
       const reading = document.createElement("strong");
+      reading.className = "highlight-card__reading";
       reading.textContent = value;
-      card.append(title, reading);
+
+      card.append(header, reading);
       elements.highlightsGrid.appendChild(card);
     });
   }
